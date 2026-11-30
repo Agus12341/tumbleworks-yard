@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Tumbleworks Yard - a 2D physics construction yard</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #2b1d3a; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #hud {
+    position: fixed; left: 0; right: 0; bottom: 0; height: 56px;
+    display: flex; align-items: center; gap: 6px; padding: 0 10px;
+    background: rgba(36, 26, 18, 0.92); border-top: 2px solid #4a3226;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; z-index: 5;
+  }
+  #hud button {
+    font: 600 13px system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #f5e9d8; background: #4a3226; border: 1px solid #6b4a33;
+    border-radius: 6px; padding: 8px 10px; cursor: pointer;
+  }
+  #hud button:hover { background: #6b4a33; }
+  #hud button.active { background: #b34a26; border-color: #ffb347; }
+  #hud .sep { width: 1px; height: 28px; background: #6b4a33; margin: 0 4px; }
+  #hud .info { color: #c9a87f; font-size: 13px; margin-left: auto; white-space: nowrap; }
+  #hud .info b { color: #f5e9d8; }
+  #cards {
+    position: fixed; top: 10px; left: 10px; z-index: 5; display: flex; flex-direction: column; gap: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  #card {
+    width: 300px; background: rgba(36, 26, 18, 0.92); border: 1px solid #4a3226;
+    border-left: 4px solid #ffb347; border-radius: 6px; padding: 8px 10px; color: #f5e9d8;
+  }
+  #card-title { font-weight: 700; font-size: 15px; margin: 0 0 2px; }
+  #card-text { font-size: 12.5px; line-height: 1.35; color: #c9a87f; margin: 0; }
+  .card-row { display: flex; gap: 6px; }
+  .card-btn {
+    font: 600 12px system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #f5e9d8; background: rgba(36, 26, 18, 0.85); border: 1px solid #4a3226;
+    border-radius: 6px; padding: 6px 8px; cursor: pointer;
+  }
+  .card-btn.active { background: #b34a26; border-color: #ffb347; }
+  #banner {
+    position: fixed; top: 84px; left: 50%; transform: translateX(-50%); z-index: 6;
+    background: #7ed07e; color: #1d3a1d; font: 700 20px system-ui, -apple-system, "Segoe UI", sans-serif;
+    padding: 12px 22px; border-radius: 8px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  }
+  #title {
+    position: fixed; top: 10px; right: 12px; z-index: 5; text-align: right;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #f5e9d8;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6); pointer-events: none;
+  }
+  #title h1 { font-size: 22px; margin: 0; letter-spacing: 0.5px; }
+  #title p { font-size: 12.5px; color: #ffd27a; margin: 2px 0 0; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Tumbleworks Yard: build with beams, crates, barrels and wheels, then press Play and watch the yard work or collapse"></canvas>
+<div id="title"><h1>TUMBLEWORKS YARD</h1><p>Build it. Break it. Build it better.</p></div>
+<div id="cards">
+  <div id="card"><p id="card-title">Topple the tower</p><p id="card-text"></p></div>
+  <div class="card-row">
+    <button class="card-btn active" data-challenge="topple">Topple the tower</button>
+    <button class="card-btn" data-challenge="zone">Land the crate</button>
+    <button class="card-btn" data-challenge="bridge">Bridge the gap</button>
+  </div>
+</div>
+<div id="banner" hidden></div>
+<div id="hud">
+  <button class="tool-btn active" data-tool="beam">Beam (1)</button>
+  <button class="tool-btn" data-tool="beamLong">Long beam (2)</button>
+  <button class="tool-btn" data-tool="crate">Crate (3)</button>
+  <button class="tool-btn" data-tool="barrel">Barrel (4)</button>
+  <button class="tool-btn" data-tool="wheel">Wheel (5)</button>
+  <button class="tool-btn" data-tool="rope">Rope (6)</button>
+  <button class="tool-btn" data-tool="ball">Wrecking ball (7)</button>
+  <span class="sep"></span>
+  <button id="btn-play">Play / Pause (Space)</button>
+  <button id="btn-topple">Topple! (T)</button>
+  <button id="btn-reset">Reset</button>
+  <button id="btn-clear">Clear parts</button>
+  <button id="btn-mute">Mute</button>
+  <span class="info"><b id="mode">Build mode</b> &nbsp; <span id="parts">Parts used: 0</span> &nbsp; R rotates, G toggles grid snap</span>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
